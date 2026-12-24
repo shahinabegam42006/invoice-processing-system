@@ -62,7 +62,7 @@ See `docs/assumptions.md`.
 - Rows and ids are held in memory, so very large files are not the target.
 - No currency handling, totals or check of customer codes.
 - Not yet tested on Windows.
-- The Task Brief PDF and validation-template.csv were not available during development.
+
 
 ## Future stages (not implemented)
 2. Automate Validation
