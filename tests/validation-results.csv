@@ -1,0 +1,4 @@
+test_id,test_case,input,expected_result,observed_result,status,evidence
+T01,Normal input,data/practice-data.csv,exit 0; 160 valid; 0 invalid; input unchanged,exit 0; 160 valid; 0 invalid; input unchanged,PASS,evidence/T01.txt
+T02,Empty or missing input,synthetic-empty.csv and a nonexistent path,"exit 1; clear error; no output files, for both","empty: exit 1, 'is empty' logged, 0 output files | missing: exit 1, 'not found' logged, 0 output files",PASS,evidence/T02.txt
+T03,"Constraint violation (non-ISO date, synthetic)",tests/fixtures/synthetic-constraint-violation.csv,exit 0; 0 valid; 1 invalid; reason names ISO date,exit 0; 0 valid; 1 invalid; date: not a valid ISO date/time,PASS,evidence/T03.txt

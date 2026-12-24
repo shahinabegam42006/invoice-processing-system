@@ -1,0 +1,42 @@
+# Task 1 requirement analysis (written before implementation)
+
+## Purpose
+Read a synthetic invoice CSV with explicit types, keep good rows, report bad rows with reasons, and log the run.
+It is the input layer for Tasks 2-4.
+
+## Sources used
+Learning Guide PDF, Submission Checklist PDF, data-dictionary.csv, practice-data.csv, mock-input.json.
+**Not supplied:** Task Brief PDF, validation-template.csv.
+
+## Requirements
+1. Read CSV with explicit types; log malformed rows.
+2. Use the six fields; do not silently replace missing values.
+3. Create a work file and record input assumptions before changes.
+4. Test normal, empty/missing and constraint-violation cases with expected, observed and evidence.
+5. Deliver parser and log; README/report with tools, steps, assumptions, limitations.
+6. No secrets or real records; label sample data synthetic; keep input unchanged.
+
+## Fields
+| Field | Parsed type | What the data dictionary documents |
+|---|---|---|
+| invoice_id | str | Synthetic identifier; preserve as text |
+| date | date/datetime | ISO date/time |
+| customer_code | str | Fictional customer code |
+| quantity | int | "Quantity" (no type or range given) |
+| unit_price | Decimal | "Unit price" (no currency or range given) |
+| tax_rate | Decimal | "Tax rate" (no unit or range given) |
+
+Only two constraints are documented: invoice_id stays text, and date is ISO. All other rules are assumptions.
+
+## Deliverables
+| Requirement | Deliverable |
+|---|---|
+| Parser | src/invoice_parser.py |
+| Log | logs/parser.log |
+| Outputs | output/parsed-invoices.csv, output/invalid-records.csv |
+| Assumptions | docs/assumptions.md |
+| Three tests with evidence | tests/validation-results.csv, evidence/ |
+| Documentation | README.md, docs/validation-report.md |
+
+## Practice file facts
+160 records, 6 fields, dates 2026-01-01 to 2026-05-30. mock-input.json holds the same 160 records.

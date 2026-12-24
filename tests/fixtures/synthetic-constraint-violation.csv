@@ -1,0 +1,2 @@
+invoice_id,date,customer_code,quantity,unit_price,tax_rate
+SYNTHETIC-TEST-0001,13-01-2026,Customer Code 1,7,115,15

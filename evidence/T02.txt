@@ -1,0 +1,10 @@
+T02: Empty or missing input
+Input: synthetic-empty.csv and a nonexistent path
+Expected: exit 1; clear error; no output files, for both
+Observed: empty: exit 1, 'is empty' logged, 0 output files | missing: exit 1, 'not found' logged, 0 output files
+
+Console output:
+2026-12-24 11:02:53,711 INFO Reading synthetic-empty.csv
+2026-12-24 11:02:53,711 ERROR Input file is empty: synthetic-empty.csv. No output files were written.
+2026-12-24 11:02:53,777 INFO Reading does-not-exist.csv
+2026-12-24 11:02:53,777 ERROR Input file not found: does-not-exist.csv. No output files were written.

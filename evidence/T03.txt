@@ -1,0 +1,9 @@
+T03: Constraint violation (non-ISO date, synthetic)
+Input: tests/fixtures/synthetic-constraint-violation.csv
+Expected: exit 0; 0 valid; 1 invalid; reason names ISO date
+Observed: exit 0; 0 valid; 1 invalid; date: not a valid ISO date/time
+
+Console output:
+2026-12-24 11:02:53,840 INFO Reading synthetic-constraint-violation.csv
+2026-12-24 11:02:53,841 WARNING Line 2 rejected: date: not a valid ISO date/time
+2026-12-24 11:02:53,841 INFO Finished: 1 records, 0 valid, 1 invalid

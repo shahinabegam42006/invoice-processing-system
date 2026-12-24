@@ -1,0 +1,18 @@
+test_bad_header_and_broken_quote (test_invoice_parser.ParserTests.test_bad_header_and_broken_quote) ... ok
+test_duplicate_keeps_first (test_invoice_parser.ParserTests.test_duplicate_keeps_first) ... Line 3 rejected: invoice_id: duplicate of line 2
+ok
+test_empty_missing_and_header_only (test_invoice_parser.ParserTests.test_empty_missing_and_header_only) ... ok
+test_practice_file (test_invoice_parser.ParserTests.test_practice_file) ... ok
+test_rejections (test_invoice_parser.ParserTests.test_rejections) ... Line 2 rejected: date: not a valid ISO date/time
+Line 2 rejected: quantity: missing value
+Line 2 rejected: quantity: not a whole number
+Line 2 rejected: unit_price: not a plain decimal number
+Line 2 rejected: tax_rate: must not exceed 100
+Line 2 rejected: malformed row: expected 6 columns, found 2
+Line 2 rejected: malformed row: expected 6 columns, found 7
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.004s
+
+OK

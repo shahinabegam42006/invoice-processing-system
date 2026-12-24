@@ -1,0 +1,2 @@
+# keep supplied files byte-for-byte
+data/* -text
