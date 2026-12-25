@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,exit 0; 160 valid; 0 invalid; grand total 284412.56; input unchanged,exit 0; 160 valid; 0 invalid; grand total 284412.56; input unchanged,PASS,evidence/task2/T01.txt
+T02,Missing or empty input,both: exit 1; clear error; no output files; no crash,"empty: exit 1, 'is empty' logged, 0 output files | missing: exit 1, 'not found' logged, 0 output files",PASS,evidence/task2/T02.txt
+T03,Constraint violation,"synthetic data: exit 0; 1 valid; 4 invalid with reasons (quantity 0 and negative, multiple errors, duplicate); grand total 22.01",exit 0; 1 valid; 4 invalid; grand total 22.01; line 3: quantity: must be greater than 0 / line 4: quantity: must be greater than 0 / line 5: customer_code: missing value; quantity: must be greater than 0; tax_rate: must not exceed 100 / line 6: invoice_id: duplicate of line 2,PASS,evidence/task2/T03.txt

@@ -1,0 +1,12 @@
+T03: Constraint violation
+Expected: synthetic data: exit 0; 1 valid; 4 invalid with reasons (quantity 0 and negative, multiple errors, duplicate); grand total 22.01
+Observed: exit 0; 1 valid; 4 invalid; grand total 22.01; line 3: quantity: must be greater than 0 / line 4: quantity: must be greater than 0 / line 5: customer_code: missing value; quantity: must be greater than 0; tax_rate: must not exceed 100 / line 6: invoice_id: duplicate of line 2
+Result: PASS
+
+Console output:
+2026-12-25 10:29:24,471 INFO Validating synthetic-task2-constraints.csv
+2026-12-25 10:29:24,472 WARNING Line 3 rejected: quantity: must be greater than 0
+2026-12-25 10:29:24,472 WARNING Line 4 rejected: quantity: must be greater than 0
+2026-12-25 10:29:24,472 WARNING Line 5 rejected: customer_code: missing value; quantity: must be greater than 0; tax_rate: must not exceed 100
+2026-12-25 10:29:24,472 WARNING Line 6 rejected: invoice_id: duplicate of line 2
+2026-12-25 10:29:24,475 INFO Finished: 5 records, 1 valid, 4 invalid; grand total 22.01

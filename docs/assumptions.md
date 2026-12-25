@@ -21,3 +21,23 @@ Everything else below is an assumption of this project.
 | Header | Exact six names in the given order | Protects against shifted columns |
 | Encoding | UTF-8, with or without BOM | Excel on Windows may add a BOM |
 | Reruns | Outputs and log are overwritten; on a file-level error old outputs are left untouched | Reproducible runs. Check the log before using outputs |
+
+## Task 2
+
+**Official rules (supplied files):** quantity must be positive; totals use decimal arithmetic; missing
+values are not silently replaced; invoice_id is kept as text; date is ISO date/time.
+
+**Assumptions** (not stated in the supplied files):
+
+| Topic | Decision | Why |
+|---|---|---|
+| Subtotal | quantity x unit_price | No formula is supplied; this is the usual meaning of the fields |
+| Tax | subtotal x tax_rate / 100, tax added on top | Treats unit_price as tax-exclusive and tax_rate as a percentage |
+| Total | subtotal + tax | Follows from the two rows above |
+| Rounding | Subtotal and tax each rounded to 2 places, half-up, per invoice; tax is taken on the rounded subtotal | A defined rule is needed for decimal money values |
+| Sums | Sum of the rounded per-invoice values | So the summary matches the rows |
+| Currency | None shown | None is stated |
+| Number types | Decimal and int only, never float | Avoids binary rounding errors |
+| Validation rules | All Task 1 decisions above apply unchanged | One parser, one behaviour |
+| Duplicates | Later repeats of an invoice_id are rejected and not summed | Avoids counting an invoice twice; not an official rule |
+| Invalid rows | Never calculated or summed | Their values cannot be trusted |

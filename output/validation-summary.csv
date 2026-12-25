@@ -1,0 +1,8 @@
+metric,value
+input_file,practice-data.csv
+total_records,160
+valid_records,160
+invalid_records,0
+sum_line_subtotal,258819.00
+sum_tax_amount,25593.56
+sum_invoice_total,284412.56

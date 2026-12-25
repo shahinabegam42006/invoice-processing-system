@@ -1,0 +1,31 @@
+$ python -m unittest test_invoice_parser (Task 1)
+test_bad_header_and_broken_quote (test_invoice_parser.ParserTests.test_bad_header_and_broken_quote) ... ok
+test_duplicate_keeps_first (test_invoice_parser.ParserTests.test_duplicate_keeps_first) ... Line 3 rejected: invoice_id: duplicate of line 2
+ok
+test_empty_missing_and_header_only (test_invoice_parser.ParserTests.test_empty_missing_and_header_only) ... ok
+test_practice_file (test_invoice_parser.ParserTests.test_practice_file) ... ok
+test_rejections (test_invoice_parser.ParserTests.test_rejections) ... Line 2 rejected: date: not a valid ISO date/time
+Line 2 rejected: quantity: missing value
+Line 2 rejected: quantity: not a whole number
+Line 2 rejected: unit_price: not a plain decimal number
+Line 2 rejected: tax_rate: must not exceed 100
+Line 2 rejected: malformed row: expected 6 columns, found 2
+Line 2 rejected: malformed row: expected 6 columns, found 7
+ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.005s
+
+OK
+exit 0
+$ python tests/run_validation.py (Task 1, run on a temporary copy)
+T01 PASS - exit 0; 160 valid; 0 invalid; input unchanged
+T02 PASS - empty: exit 1, 'is empty' logged, 0 output files | missing: exit 1, 'not found' logged, 0 output files
+T03 PASS - exit 0; 0 valid; 1 invalid; date: not a valid ISO date/time
+exit 0
+$ python src/invoice_parser.py
+2026-12-25 04:33:48,660 INFO Reading practice-data.csv
+2026-12-25 04:33:48,662 INFO Finished: 160 records, 160 valid, 0 invalid
+exit 0
+parsed-invoices.csv: content matches the committed Task 1 output (line endings differ: new run CRLF, repository copy LF)
+invalid-records.csv: content matches the committed Task 1 output (line endings differ: new run CRLF, repository copy LF)

@@ -1,0 +1,11 @@
+T01: Normal input
+Expected: exit 0; 160 valid; 0 invalid; grand total 284412.56; input unchanged
+Observed: exit 0; 160 valid; 0 invalid; grand total 284412.56; input unchanged
+Result: PASS
+
+Console output:
+2026-12-25 10:29:24,199 INFO Validating practice-data.csv
+2026-12-25 10:29:24,209 INFO Finished: 160 records, 160 valid, 0 invalid; grand total 284412.56
+
+Input SHA-256 before: 370bc23c04bd56e6ebaae605b2b42d2624ad06dfcc7a52a64983a627ead904a3
+Input SHA-256 after:  370bc23c04bd56e6ebaae605b2b42d2624ad06dfcc7a52a64983a627ead904a3

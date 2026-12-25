@@ -40,3 +40,21 @@ Only two constraints are documented: invoice_id stays text, and date is ISO. All
 
 ## Practice file facts
 160 records, 6 fields, dates 2026-01-01 to 2026-05-30. mock-input.json holds the same 160 records.
+
+# Task 2 requirement analysis
+
+All seven supplied files were used: task brief, learning guide, submission checklist, data dictionary,
+mock input, practice data and validation template.
+
+| Requirement | Deliverable |
+|---|---|
+| Validate positive quantities | src/invoice_validator.py, using the Task 1 parser |
+| Totals with decimal arithmetic | output/valid-invoices.csv, validation-summary.csv |
+| Begin from the preceding task output | Imports parse_file from Task 1 |
+| Three cases with expected, observed, evidence (template columns) | tests/task2-validation-results.csv, evidence/task2/ |
+| Original input, working output, explanation of changes | data/, output/, this file and README |
+| Setup, assumptions, limitations | README.md, docs/assumptions.md |
+| No secrets or personal data; synthetic data labelled | SYNTHETIC- ids and file names |
+
+**Changes from Task 1:** new validator, tests, fixture, outputs, log and evidence. No Task 1 source,
+test, output or evidence file was changed.

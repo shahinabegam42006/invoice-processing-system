@@ -1,0 +1,6 @@
+invoice_id,date,customer_code,quantity,unit_price,tax_rate
+SYNTHETIC-T2-0001,2026-01-01,Synthetic Customer,2,10.005,10
+SYNTHETIC-T2-0002,2026-01-02,Synthetic Customer,0,100,10
+SYNTHETIC-T2-0003,2026-01-03,Synthetic Customer,-3,100,10
+SYNTHETIC-T2-0004,2026-01-04,,0,100,101
+SYNTHETIC-T2-0001,2026-01-05,Synthetic Customer,1,100,10
