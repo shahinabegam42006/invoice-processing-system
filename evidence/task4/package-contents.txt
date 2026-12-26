@@ -1,0 +1,32 @@
+Run: 2026-12-26 15:10, Windows, Python 3.15.2
+
+$ <temp>\env\Scripts\python -m pip show -f invoice-processing-system
+Name: invoice-processing-system
+Version: 1.0.0
+Summary: Parse, validate and report on synthetic invoice CSV files.
+Home-page: 
+Author: 
+Author-email: 
+License: 
+Location: <temp>\env\Lib\site-packages
+Requires: fastapi, uvicorn
+Required-by: 
+Files:
+  ..\..\Scripts\invoice-tool.exe
+  __pycache__\invoice_cli.cpython-315.pyc
+  __pycache__\invoice_parser.cpython-315.pyc
+  __pycache__\invoice_validator.cpython-315.pyc
+  __pycache__\reporting_api.cpython-315.pyc
+  invoice_cli.py
+  invoice_parser.py
+  invoice_processing_system-1.0.0.dist-info\INSTALLER
+  invoice_processing_system-1.0.0.dist-info\METADATA
+  invoice_processing_system-1.0.0.dist-info\RECORD
+  invoice_processing_system-1.0.0.dist-info\REQUESTED
+  invoice_processing_system-1.0.0.dist-info\WHEEL
+  invoice_processing_system-1.0.0.dist-info\direct_url.json
+  invoice_processing_system-1.0.0.dist-info\entry_points.txt
+  invoice_processing_system-1.0.0.dist-info\top_level.txt
+  invoice_validator.py
+  reporting_api.py
+[exit code 0]

@@ -1,0 +1,4 @@
+Run: 2026-12-26 15:10, Windows, Python 3.15.2
+
+GET /api/v1/summary
+{"status":"success","data":{"customer_count":5,"line_subtotal":"258819.00","tax_amount":"25593.56","invoice_total":"284412.56"},"meta":{"source":"practice-data.csv","total_records":160,"valid_records":160,"invalid_records":0}}

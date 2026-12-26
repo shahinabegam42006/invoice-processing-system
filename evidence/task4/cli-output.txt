@@ -1,0 +1,118 @@
+Run: 2026-12-26 15:10, Windows, Python 3.15.2
+
+$ <temp>\env\Scripts\invoice-tool --help
+usage: invoice-tool [-h] {parse,validate,report,serve} ...
+
+Invoice Processing System.
+
+positional arguments:
+  {parse,validate,report,serve}
+    parse               Split rows into parsed and rejected files.
+    validate            Validate rows and calculate totals.
+    report              Print the customer report as JSON.
+    serve               Start the reporting API on this computer only.
+
+options:
+  -h, --help            show this help message and exit
+
+examples:
+  invoice-tool parse --input data/practice-data.csv
+  invoice-tool validate --input data/practice-data.csv --output-dir output
+  invoice-tool report --input data/practice-data.csv --customer "Customer Code 1"
+  invoice-tool serve --input data/practice-data.csv --port 8000
+[exit code 0]
+$ <temp>\env\Scripts\invoice-tool validate --input practice-data.csv
+2026-12-26 15:10:29,272 INFO Validating practice-data.csv
+2026-12-26 15:10:29,307 INFO Finished: 160 records, 160 valid, 0 invalid; grand total 284412.56
+[exit code 0]
+$ <temp>\env\Scripts\invoice-tool report --input practice-data.csv
+{
+  "data": {
+    "summary": {
+      "customer_count": 5,
+      "line_subtotal": "258819.00",
+      "tax_amount": "25593.56",
+      "invoice_total": "284412.56"
+    },
+    "customers": [
+      {
+        "customer_code": "Customer Code 1",
+        "invoice_count": 32,
+        "line_subtotal": "47906.00",
+        "tax_amount": "5450.14",
+        "invoice_total": "53356.14"
+      },
+      {
+        "customer_code": "Customer Code 2",
+        "invoice_count": 32,
+        "line_subtotal": "59406.00",
+        "tax_amount": "6056.93",
+        "invoice_total": "65462.93"
+      },
+      {
+        "customer_code": "Customer Code 3",
+        "invoice_count": 32,
+        "line_subtotal": "56764.00",
+        "tax_amount": "4918.99",
+        "invoice_total": "61682.99"
+      },
+      {
+        "customer_code": "Customer Code 4",
+        "invoice_count": 32,
+        "line_subtotal": "43976.00",
+        "tax_amount": "3942.89",
+        "invoice_total": "47918.89"
+      },
+      {
+        "customer_code": "Customer Code 5",
+        "invoice_count": 32,
+        "line_subtotal": "50767.00",
+        "tax_amount": "5224.61",
+        "invoice_total": "55991.61"
+      }
+    ]
+  },
+  "meta": {
+    "source": "practice-data.csv",
+    "total_records": 160,
+    "valid_records": 160,
+    "invalid_records": 0
+  }
+}
+[exit code 0]
+$ <temp>\env\Scripts\invoice-tool validate --input synthetic-empty.csv --output-dir empty-out
+2026-12-26 15:10:30,551 INFO Validating synthetic-empty.csv
+2026-12-26 15:10:30,553 ERROR Input file is empty: synthetic-empty.csv. No output files were written.
+[exit code 1]
+$ <temp>\env\Scripts\invoice-tool validate --input missing.csv --output-dir empty-out
+2026-12-26 15:10:30,761 INFO Validating missing.csv
+2026-12-26 15:10:30,761 ERROR Input file not found: missing.csv. No output files were written.
+[exit code 1]
+$ <temp>\env\Scripts\invoice-tool report --input synthetic-task4-duplicates.csv
+{
+  "data": {
+    "summary": {
+      "customer_count": 1,
+      "line_subtotal": "25.00",
+      "tax_amount": "2.00",
+      "invoice_total": "27.00"
+    },
+    "customers": [
+      {
+        "customer_code": "SYNTHETIC-A",
+        "invoice_count": 2,
+        "line_subtotal": "25.00",
+        "tax_amount": "2.00",
+        "invoice_total": "27.00"
+      }
+    ]
+  },
+  "meta": {
+    "source": "synthetic-task4-duplicates.csv",
+    "total_records": 3,
+    "valid_records": 2,
+    "invalid_records": 1
+  }
+}
+Line 3 rejected: invoice_id: duplicate of line 2
+[exit code 0]

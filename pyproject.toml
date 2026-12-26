@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "invoice-processing-system"
+version = "1.0.0"
+description = "Parse, validate and report on synthetic invoice CSV files."
+readme = "README.md"
+requires-python = ">=3.10"
+# Same pins as requirements.txt
+dependencies = [
+    "fastapi==0.168.5",
+    "uvicorn==0.58.0",
+]
+
+[project.optional-dependencies]
+test = ["httpx==0.29.0"]
+
+[project.scripts]
+invoice-tool = "invoice_cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+py-modules = ["invoice_cli", "invoice_parser", "invoice_validator", "reporting_api"]

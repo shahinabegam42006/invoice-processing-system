@@ -10,7 +10,7 @@ Swynex Python Developer Internship. This is a simulated practice case.
 - Task 1, **Parse Invoice CSV**: completed
 - Task 2, **Automate Validation**: implemented
 - Task 3, **Expose Reporting API**: implemented
-- Task 4, **Package and Test Tool**: not started
+- Task 4, **Package and Test Tool**: implemented
 
 ## Task 1 objectives
 - Read the CSV with explicit types
@@ -25,9 +25,13 @@ Swynex Python Developer Internship. This is a simulated practice case.
 ## Technologies
 Python (tested on 3.12.3). Tasks 1 and 2 use the standard library only: csv, decimal, datetime, logging,
 pathlib, unittest. Task 3 adds FastAPI, Uvicorn and HTTPX (for tests).
+Task 4 adds packaging with `pyproject.toml` and setuptools.
 
 ## Structure
 ```
+pyproject.toml  package settings (Task 4)
+src/invoice_cli.py, tests/test_task4_cli.py, tests/run_task4_validation.py (Task 4)
+evidence/task4/ Task 4 evidence
 data/      practice-data.csv, data-dictionary.csv, mock-input.json
 src/       invoice_parser.py, invoice_validator.py, reporting_api.py (Task 3)
 tests/     test_invoice_parser.py, test_invoice_validation.py,
@@ -182,15 +186,63 @@ See `docs/assumptions.md`.
 - No currency handling or check of customer codes.
 - One line item per invoice record; no discounts or credit notes.
 - On a file-level error, outputs from an earlier run stay in place. Check the log.
-- Task 3 has not been tested on Windows. (The validation report records a Windows run for Task 2 only.)
+- Task 4 (install, CLI and tests) was run on Linux only, not on Windows.
+- A repeated `invoice_id` is rejected even if its first row was itself invalid.
+- `serve` accepts connections from this computer only; there is no `--host` option.
+- After a regular (non-editable) install, start the API with `invoice-tool serve`; the older
+  `python -m uvicorn ... --app-dir src` command is for running from the project folder.
 - The API has no authentication, rate limiting or pagination; run it locally only.
 - The data file is re-read on every request, which suits small files only.
 - `/health` does not check the data file.
 - The `/docs` page lists a default 422 response and marks 404/503 as "Undocumented"; the endpoint table above is correct.
 
 
-## Future stages (not implemented)
-4. Package and Test Tool
+## Task 4: Package and Test Tool
 
-Later tasks can import `parse_file` from `src/invoice_parser.py`, and `validate` and `compute_totals`
-from `src/invoice_validator.py`.
+### Install (Windows Command Prompt, from the project folder)
+```
+python -m venv .venv
+.venv\Scripts\activate
+python -m pip install ".[test]"
+invoice-tool --help
+```
+Python 3.10 or newer and internet access for pip are needed. `[test]` adds HTTPX for the tests; leave it
+out to install the tool only. PowerShell: `.venv\Scripts\Activate.ps1`. Linux/macOS: `python3` and
+`source .venv/bin/activate`. After changing source code, run the install command again.
+
+### Package configuration
+`pyproject.toml` names the package `invoice-processing-system` 1.0.0, installs the four modules in `src/`
+and creates the `invoice-tool` command. FastAPI and Uvicorn use the same pins as `requirements.txt`.
+
+### CLI usage
+```
+invoice-tool parse --input data\practice-data.csv
+invoice-tool validate --input data\practice-data.csv --output-dir my-output --log my-output\run.log
+invoice-tool report --input data\practice-data.csv
+invoice-tool report --input data\practice-data.csv --customer "Customer Code 1"
+invoice-tool serve --input data\practice-data.csv --port 8000
+```
+- `parse` and `validate` write the Task 1 and Task 2 output files (default folders `output/` and `logs/`,
+  relative to where you run the command, so from the project folder they overwrite the saved outputs).
+- `report` prints JSON and writes nothing. `serve` starts the Task 3 API; stop it with Ctrl+C.
+- Exit codes: 0 success (some rows may still be rejected), 1 file error or unknown customer, 2 bad usage.
+
+### Empty and duplicate records
+| Input | Behaviour |
+|---|---|
+| Empty file or header only | Exit 1, no output files |
+| Blank line or row of empty fields | Row rejected with its line number and reason |
+| Repeated `invoice_id` | First row kept, later rows rejected and not summed |
+
+### Testing
+```
+python -m unittest discover -s tests -v
+python tests/run_task4_validation.py
+```
+27 tests pass (18 from Tasks 1-3, 9 new) and T01-T05 pass, **run on Linux, Python 3.12.3**.
+The runner installs into a temporary environment and rewrites only `evidence/task4/` and
+`tests/task4-validation-results.csv`. See `docs/task4-validation-report.md`.
+
+## Possible future improvements
+- Run the tests automatically on Windows and Linux with CI.
+- Group the modules into one Python package if the project grows.

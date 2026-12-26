@@ -1,0 +1,6 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,exit 0; grand total 284412.56,"exit codes 0, 0, 0; total 284412.56",PASS,evidence/task4/cli-output.txt
+T02,Missing or empty input,both exit 1; no output files,"exit codes 1, 1; output folder absent",PASS,evidence/task4/cli-output.txt
+T03,Constraint violation (duplicate invoice_id),1 invalid record; total 27.00,exit 0; expected values found,PASS,evidence/task4/cli-output.txt
+T04,Clean install and imports,"install, imports and pip check all exit 0","exit codes 0, 0, 0",PASS,evidence/task4/install.txt
+T05,Installed API server,summary returns grand total 284412.56,total returned,PASS,evidence/task4/api-serve.txt

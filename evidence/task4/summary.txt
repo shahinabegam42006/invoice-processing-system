@@ -1,0 +1,8 @@
+Run: 2026-12-26 15:10, Windows, Python 3.15.2
+
+T01 PASS - exit codes 0, 0, 0; total 284412.56
+T02 PASS - exit codes 1, 1; output folder absent
+T03 PASS - exit 0; expected values found
+T04 PASS - exit codes 0, 0, 0
+T05 PASS - total returned
+Unit/integration suite exit code: 0
