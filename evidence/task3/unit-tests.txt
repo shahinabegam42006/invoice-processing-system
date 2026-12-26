@@ -1,0 +1,52 @@
+/usr/local/lib/python3.12/dist-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_bad_header_and_broken_quote (test_invoice_parser.ParserTests.test_bad_header_and_broken_quote) ... ok
+test_duplicate_keeps_first (test_invoice_parser.ParserTests.test_duplicate_keeps_first) ... Line 3 rejected: invoice_id: duplicate of line 2
+ok
+test_empty_missing_and_header_only (test_invoice_parser.ParserTests.test_empty_missing_and_header_only) ... ok
+test_practice_file (test_invoice_parser.ParserTests.test_practice_file) ... ok
+test_rejections (test_invoice_parser.ParserTests.test_rejections) ... Line 2 rejected: date: not a valid ISO date/time
+Line 2 rejected: quantity: missing value
+Line 2 rejected: quantity: not a whole number
+Line 2 rejected: unit_price: not a plain decimal number
+Line 2 rejected: tax_rate: must not exceed 100
+Line 2 rejected: malformed row: expected 6 columns, found 2
+Line 2 rejected: malformed row: expected 6 columns, found 7
+ok
+test_formula (test_invoice_validation.ValidationTests.test_formula) ... ok
+test_half_up_rounding (test_invoice_validation.ValidationTests.test_half_up_rounding) ... ok
+test_input_cannot_be_overwritten (test_invoice_validation.ValidationTests.test_input_cannot_be_overwritten) ... ok
+test_invalid_rows_excluded_from_totals (test_invoice_validation.ValidationTests.test_invalid_rows_excluded_from_totals) ... Line 3 rejected: quantity: must be greater than 0
+Line 4 rejected: quantity: must be greater than 0
+Line 5 rejected: customer_code: missing value; quantity: must be greater than 0; tax_rate: must not exceed 100
+Line 6 rejected: invoice_id: duplicate of line 2
+ok
+test_large_value_stays_exact (test_invoice_validation.ValidationTests.test_large_value_stays_exact) ... ok
+test_mock_input_gives_same_totals (test_invoice_validation.ValidationTests.test_mock_input_gives_same_totals) ... ok
+test_multiple_errors_reported (test_invoice_validation.ValidationTests.test_multiple_errors_reported) ... Line 3 rejected: quantity: must be greater than 0
+Line 4 rejected: quantity: must be greater than 0
+Line 5 rejected: customer_code: missing value; quantity: must be greater than 0; tax_rate: must not exceed 100
+Line 6 rejected: invoice_id: duplicate of line 2
+ok
+test_every_customer_matches_task2_rows (test_reporting_api.ReportingApiTests.test_every_customer_matches_task2_rows) ... ok
+test_health (test_reporting_api.ReportingApiTests.test_health) ... ok
+test_invalid_rows_are_counted_not_summed (test_reporting_api.ReportingApiTests.test_invalid_rows_are_counted_not_summed) ... Line 3 rejected: quantity: must be greater than 0
+Line 3 rejected: quantity: must be greater than 0
+ok
+test_request_errors (test_reporting_api.ReportingApiTests.test_request_errors) ... ok
+test_summary_matches_task2_summary (test_reporting_api.ReportingApiTests.test_summary_matches_task2_summary) ... ok
+test_unavailable_data (test_reporting_api.ReportingApiTests.test_unavailable_data) ... Data unavailable: Input file is empty: synthetic-empty.csv
+Data unavailable: Input file is empty: synthetic-empty.csv
+Data unavailable: Input file is empty: synthetic-empty.csv
+Data unavailable: Input file not found: does-not-exist.csv
+Data unavailable: Input file not found: does-not-exist.csv
+Data unavailable: Input file not found: does-not-exist.csv
+Data unavailable: Input file not found: fixtures
+Data unavailable: Input file not found: fixtures
+Data unavailable: Input file not found: fixtures
+ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.143s
+
+OK

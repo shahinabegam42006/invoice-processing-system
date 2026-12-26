@@ -1,0 +1,44 @@
+[
+  {
+    "request": "GET /api/v1/customers/Customer%20Code%201",
+    "status_code": 200,
+    "body": {
+      "status": "success",
+      "data": {
+        "customer_code": "Customer Code 1",
+        "invoice_count": 32,
+        "line_subtotal": "47906.00",
+        "tax_amount": "5450.14",
+        "invoice_total": "53356.14"
+      },
+      "meta": {
+        "source": "practice-data.csv",
+        "total_records": 160,
+        "valid_records": 160,
+        "invalid_records": 0
+      }
+    }
+  },
+  {
+    "request": "GET /api/v1/customers/Customer%20Code%2099",
+    "status_code": 404,
+    "body": {
+      "status": "error",
+      "error": {
+        "code": "customer_not_found",
+        "message": "No valid invoices found for this customer code."
+      }
+    }
+  },
+  {
+    "request": "GET /api/v1/summary?month=1",
+    "status_code": 400,
+    "body": {
+      "status": "error",
+      "error": {
+        "code": "invalid_request",
+        "message": "This endpoint accepts no query parameters."
+      }
+    }
+  }
+]

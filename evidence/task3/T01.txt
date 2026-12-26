@@ -1,0 +1,90 @@
+T01: Normal input
+Run: 2026-12-26 11:48, Windows, Python 3.15.2
+Expected: HTTP 200; 5 customers match Task 2 output; grand total 284412.56; input unchanged
+Observed: HTTP 200/200/200; 5 customers match Task 2 output; grand total 284412.56; input unchanged
+Result: PASS
+
+GET /api/v1/customers
+HTTP 200
+{
+  "status": "success",
+  "data": [
+    {
+      "customer_code": "Customer Code 1",
+      "invoice_count": 32,
+      "line_subtotal": "47906.00",
+      "tax_amount": "5450.14",
+      "invoice_total": "53356.14"
+    },
+    {
+      "customer_code": "Customer Code 2",
+      "invoice_count": 32,
+      "line_subtotal": "59406.00",
+      "tax_amount": "6056.93",
+      "invoice_total": "65462.93"
+    },
+    {
+      "customer_code": "Customer Code 3",
+      "invoice_count": 32,
+      "line_subtotal": "56764.00",
+      "tax_amount": "4918.99",
+      "invoice_total": "61682.99"
+    },
+    {
+      "customer_code": "Customer Code 4",
+      "invoice_count": 32,
+      "line_subtotal": "43976.00",
+      "tax_amount": "3942.89",
+      "invoice_total": "47918.89"
+    },
+    {
+      "customer_code": "Customer Code 5",
+      "invoice_count": 32,
+      "line_subtotal": "50767.00",
+      "tax_amount": "5224.61",
+      "invoice_total": "55991.61"
+    }
+  ],
+  "meta": {
+    "source": "practice-data.csv",
+    "total_records": 160,
+    "valid_records": 160,
+    "invalid_records": 0
+  }
+}
+GET /api/v1/summary
+HTTP 200
+{
+  "status": "success",
+  "data": {
+    "customer_count": 5,
+    "line_subtotal": "258819.00",
+    "tax_amount": "25593.56",
+    "invoice_total": "284412.56"
+  },
+  "meta": {
+    "source": "practice-data.csv",
+    "total_records": 160,
+    "valid_records": 160,
+    "invalid_records": 0
+  }
+}
+GET /api/v1/customers/Customer%20Code%201
+HTTP 200
+{
+  "status": "success",
+  "data": {
+    "customer_code": "Customer Code 1",
+    "invoice_count": 32,
+    "line_subtotal": "47906.00",
+    "tax_amount": "5450.14",
+    "invoice_total": "53356.14"
+  },
+  "meta": {
+    "source": "practice-data.csv",
+    "total_records": 160,
+    "valid_records": 160,
+    "invalid_records": 0
+  }
+}
+

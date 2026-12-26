@@ -1,0 +1,4 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,HTTP 200; 5 customers match Task 2 output; grand total 284412.56; input unchanged,HTTP 200/200/200; 5 customers match Task 2 output; grand total 284412.56; input unchanged,PASS,evidence/task3/T01.txt
+T02,Missing or empty input,both: HTTP 503 data_unavailable; server stays up (health 200),"empty: HTTP 503 data_unavailable, health 200 | missing: HTTP 503 data_unavailable, health 200",PASS,evidence/task3/T02.txt
+T03,Constraint violation,unknown customer 404; query parameter 400; synthetic bad row counted as 1 invalid and not summed (total 22.00),"HTTP 404 customer_not_found | HTTP 400 invalid_request | synthetic zero quantity: HTTP 200, 1 invalid, total 22.00",PASS,evidence/task3/T03.txt

@@ -1,0 +1,27 @@
+T02: Missing or empty input
+Run: 2026-12-26 11:48, Windows, Python 3.15.2
+Expected: both: HTTP 503 data_unavailable; server stays up (health 200)
+Observed: empty: HTTP 503 data_unavailable, health 200 | missing: HTTP 503 data_unavailable, health 200
+Result: PASS
+
+[empty data]
+GET /api/v1/customers
+HTTP 503
+{
+  "status": "error",
+  "error": {
+    "code": "data_unavailable",
+    "message": "Invoice data is missing, empty or unreadable. See the server log."
+  }
+}
+[missing data]
+GET /api/v1/customers
+HTTP 503
+{
+  "status": "error",
+  "error": {
+    "code": "data_unavailable",
+    "message": "Invoice data is missing, empty or unreadable. See the server log."
+  }
+}
+

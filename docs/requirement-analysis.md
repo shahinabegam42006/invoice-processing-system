@@ -58,3 +58,17 @@ mock input, practice data and validation template.
 
 **Changes from Task 1:** new validator, tests, fixture, outputs, log and evidence. No Task 1 source,
 test, output or evidence file was changed.
+
+# Task 3 requirement analysis
+
+Sources: the seven supplied Task 3 files.
+
+| Requirement | Deliverable |
+|---|---|
+| Reporting API: summary by customer | src/reporting_api.py |
+| Errors for invalid requests | JSON errors with status codes |
+| Begin from preceding output | Imports the Task 1 parser and Task 2 calculation; tests compare with Task 2 output |
+| Three cases, template columns | tests/task3-validation-results.csv, evidence/task3/ |
+| Original-to-output workflow | data/ -> parser -> validator functions -> API -> output/*.json |
+| Setup, assumptions, limitations | README.md, docs/assumptions.md |
+| Synthetic data, no secrets | SYNTHETIC- ids and file names |

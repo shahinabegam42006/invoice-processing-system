@@ -1,0 +1,70 @@
+Regression run on a temporary copy, Linux, Python 3.12.3
+
+$ python tests/run_validation.py
+T01 PASS - exit 0; 160 valid; 0 invalid; input unchanged
+T02 PASS - empty: exit 1, 'is empty' logged, 0 output files | missing: exit 1, 'not found' logged, 0 output files
+T03 PASS - exit 0; 0 valid; 1 invalid; date: not a valid ISO date/time
+exit 0
+
+$ python tests/run_task2_validation.py
+T01 PASS - exit 0; 160 valid; 0 invalid; grand total 284412.56; input unchanged
+T02 PASS - empty: exit 1, 'is empty' logged, 0 output files | missing: exit 1, 'not found' logged, 0 output files
+T03 PASS - exit 0; 1 valid; 4 invalid; grand total 22.01; line 3: quantity: must be greater than 0 / line 4: quantity: must be greater than 0 / line 5: customer_code: missing value; quantity: must be greater than 0; tax_rate: must not exceed 100 / line 6: invoice_id: duplicate of line 2
+exit 0
+
+$ python src/invoice_parser.py
+2026-12-25 16:34:41,030 INFO Reading practice-data.csv
+2026-12-25 16:34:41,032 INFO Finished: 160 records, 160 valid, 0 invalid
+exit 0
+
+$ python src/invoice_validator.py
+2026-12-25 16:34:41,086 INFO Validating practice-data.csv
+2026-12-25 16:34:41,091 INFO Finished: 160 records, 160 valid, 0 invalid; grand total 284412.56
+exit 0
+
+$ python -m unittest discover -s tests
+/usr/local/lib/python3.12/dist-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+.Line 3 rejected: invoice_id: duplicate of line 2
+...Line 2 rejected: date: not a valid ISO date/time
+Line 2 rejected: quantity: missing value
+Line 2 rejected: quantity: not a whole number
+Line 2 rejected: unit_price: not a plain decimal number
+Line 2 rejected: tax_rate: must not exceed 100
+Line 2 rejected: malformed row: expected 6 columns, found 2
+Line 2 rejected: malformed row: expected 6 columns, found 7
+....Line 3 rejected: quantity: must be greater than 0
+Line 4 rejected: quantity: must be greater than 0
+Line 5 rejected: customer_code: missing value; quantity: must be greater than 0; tax_rate: must not exceed 100
+Line 6 rejected: invoice_id: duplicate of line 2
+...Line 3 rejected: quantity: must be greater than 0
+Line 4 rejected: quantity: must be greater than 0
+Line 5 rejected: customer_code: missing value; quantity: must be greater than 0; tax_rate: must not exceed 100
+Line 6 rejected: invoice_id: duplicate of line 2
+...Line 3 rejected: quantity: must be greater than 0
+Line 3 rejected: quantity: must be greater than 0
+...Data unavailable: Input file is empty: synthetic-empty.csv
+Data unavailable: Input file is empty: synthetic-empty.csv
+Data unavailable: Input file is empty: synthetic-empty.csv
+Data unavailable: Input file not found: does-not-exist.csv
+Data unavailable: Input file not found: does-not-exist.csv
+Data unavailable: Input file not found: does-not-exist.csv
+Data unavailable: Input file not found: fixtures
+Data unavailable: Input file not found: fixtures
+Data unavailable: Input file not found: fixtures
+.
+----------------------------------------------------------------------
+Ran 18 tests in 0.150s
+
+OK
+exit 0
+
+validation-invalid-records.csv: matches the existing output (ignoring line endings)
+
+valid-invoices.csv: matches the existing output (ignoring line endings)
+
+parsed-invoices.csv: matches the existing output (ignoring line endings)
+
+invalid-records.csv: matches the existing output (ignoring line endings)
+
+validation-summary.csv: matches the existing output (ignoring line endings)

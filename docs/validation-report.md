@@ -23,3 +23,16 @@ Run: 25 December 2026, Python 3.12.3, Windows.
 | T03 | Synthetic zero, negative, multiple-error and duplicate rows | 1 valid, 4 invalid with reasons, total 22.01 | As expected, exit 0 | PASS |
 
 Full rows: `tests/task2-validation-results.csv`. Evidence: `evidence/task2/`. Unit tests: 12 passed. Task 1 regression: see `evidence/task2/regression.txt`.
+
+## Task 3 - Reporting API
+
+26 December 2026, Python 3.15.2, Windows, against a local Uvicorn server. T01, T02 and T03 passed.
+
+| ID | Case | Expected | Observed | Status |
+|---|---|---|---|---|
+| T01 | Normal requests | HTTP 200; 5 customers match Task 2 output; total 284412.56; input unchanged | As expected | PASS |
+| T02 | Empty and missing data file | HTTP 503; server stays up | As expected for both | PASS |
+| T03 | Unknown customer, query parameter, synthetic zero quantity | 404; 400; 1 invalid, total 22.00 | As expected | PASS |
+
+Full rows: `tests/task3-validation-results.csv`. Evidence: `evidence/task3/`. Unit tests: 18 passed.
+Tasks 1 and 2 regression (run on a temporary copy): `evidence/task3/regression.txt`.

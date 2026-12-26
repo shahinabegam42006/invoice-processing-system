@@ -41,3 +41,29 @@ values are not silently replaced; invoice_id is kept as text; date is ISO date/t
 | Validation rules | All Task 1 decisions above apply unchanged | One parser, one behaviour |
 | Duplicates | Later repeats of an invoice_id are rejected and not summed | Avoids counting an invoice twice; not an official rule |
 | Invalid rows | Never calculated or summed | Their values cannot be trusted |
+
+## Task 3
+
+**Official requirements:** expose a summary by customer; return errors for invalid requests; at least
+three validation cases with expected result, observed result and evidence. No framework, endpoint,
+response format or status code is specified.
+
+**Decisions** (project choices):
+
+| Topic | Decision | Why |
+|---|---|---|
+| Framework | FastAPI with Uvicorn | Small code and interactive `/docs`; adds dependencies |
+| Endpoints | Health, overall summary, all customers, one customer | Customer summary is required; the others support demonstration and checking |
+| Data source | `data/practice-data.csv` through Task 1 and 2 functions, read per request | Reuses the preceding work and cannot serve an outdated output file; tests compare it with `valid-invoices.csv` |
+| Data override | `INVOICE_DATA_FILE` and `INVOICE_API_LOG` environment variables | Lets tests use other files; not settable by API callers |
+| Invoice status | No status report; valid/invalid counts are given in `meta` | The data has no status field |
+| Invalid rows | Counted overall, never summed, not split by customer | A rejected row's customer code may be missing or wrong |
+| Customer with no valid rows | 404 | There is nothing to summarise |
+| All rows invalid | 200 with zero totals and the invalid count | The file was readable; the counts show the problem |
+| Missing values | Row rejected, nothing filled in | Same rule as Task 1 |
+| Response shape | `status`, then `data` and `meta`, or `error` with `code` and `message` | Consistent for clients |
+| Status codes | 400 query parameter, 404 unknown, 405 method, 503 data unavailable | 503 because the caller cannot fix a server-side data problem |
+| Customer code | Exact match | Avoids guessing |
+| Security | Read-only; local host by default; error text has no file paths; no secrets or authentication | Practice data only; add authentication before any real use |
+| Performance | No caching | 160 rows |
+| Data limitation | Synthetic data, no currency, one line item per invoice | Totals are illustrative only |

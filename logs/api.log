@@ -1,0 +1,17 @@
+2026-12-26 11:48:43,078 INFO GET '/health' -> 200
+2026-12-26 11:48:43,089 INFO GET '/api/v1/customers' -> 200
+2026-12-26 11:48:43,095 INFO GET '/api/v1/summary' -> 200
+2026-12-26 11:48:43,101 INFO GET '/api/v1/customers/Customer Code 1' -> 200
+2026-12-26 11:48:43,648 INFO GET '/health' -> 200
+2026-12-26 11:48:43,655 ERROR Data unavailable: Input file is empty: synthetic-empty.csv
+2026-12-26 11:48:43,656 INFO GET '/api/v1/customers' -> 503
+2026-12-26 11:48:43,659 INFO GET '/health' -> 200
+2026-12-26 11:48:44,214 INFO GET '/health' -> 200
+2026-12-26 11:48:44,237 ERROR Data unavailable: Input file not found: does-not-exist.csv
+2026-12-26 11:48:44,237 INFO GET '/api/v1/customers' -> 503
+2026-12-26 11:48:44,252 INFO GET '/health' -> 200
+2026-12-26 11:48:44,806 INFO GET '/health' -> 200
+2026-12-26 11:48:44,817 INFO GET '/api/v1/customers/Customer Code 99' -> 404
+2026-12-26 11:48:44,845 INFO GET '/api/v1/summary' -> 400
+2026-12-26 11:48:45,389 INFO GET '/health' -> 200
+2026-12-26 11:48:45,392 INFO GET '/api/v1/summary' -> 200

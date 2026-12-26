@@ -1,0 +1,43 @@
+T03: Constraint violation
+Run: 2026-12-26 11:48, Windows, Python 3.15.2
+Expected: unknown customer 404; query parameter 400; synthetic bad row counted as 1 invalid and not summed (total 22.00)
+Observed: HTTP 404 customer_not_found | HTTP 400 invalid_request | synthetic zero quantity: HTTP 200, 1 invalid, total 22.00
+Result: PASS
+
+GET /api/v1/customers/Customer%20Code%2099
+HTTP 404
+{
+  "status": "error",
+  "error": {
+    "code": "customer_not_found",
+    "message": "No valid invoices found for this customer code."
+  }
+}
+GET /api/v1/summary?month=1
+HTTP 400
+{
+  "status": "error",
+  "error": {
+    "code": "invalid_request",
+    "message": "This endpoint accepts no query parameters."
+  }
+}
+[synthetic data]
+GET /api/v1/summary
+HTTP 200
+{
+  "status": "success",
+  "data": {
+    "customer_count": 1,
+    "line_subtotal": "20.00",
+    "tax_amount": "2.00",
+    "invoice_total": "22.00"
+  },
+  "meta": {
+    "source": "synthetic-task3-constraints.csv",
+    "total_records": 2,
+    "valid_records": 1,
+    "invalid_records": 1
+  }
+}
+

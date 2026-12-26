@@ -1,1 +1,6 @@
 # Tasks 1 and 2 use only the Python standard library.
+
+# Task 3 (reporting API and its tests)
+fastapi==0.168.5
+uvicorn==0.58.0
+httpx==0.29.0
